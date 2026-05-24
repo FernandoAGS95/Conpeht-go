@@ -1,0 +1,416 @@
+{
+  "venues": [
+    {
+      "id": "venue-teatro-lago",
+      "name": "Teatro del Lago",
+      "short_name": "Teatro",
+      "city": "Frutillar",
+      "address": "Av. Philippi 1000, Frutillar",
+      "description": "Sede de la Ceremonia Inaugural, conferencias magistrales, paneles internacionales y show cultural. Teatro emblemático de la Patagonia con vista al volcán Calbuco.",
+      "latitude": -41.1230,
+      "longitude": -73.0650,
+      "color": "#2563EB",
+      "google_maps_url": "https://maps.google.com/?q=-41.1230,-73.0650",
+      "services": { "wifi": true, "parking": true, "food": true, "accessibility": true }
+    },
+    {
+      "id": "venue-hotel-dreams",
+      "name": "Hotel Dreams Puerto Varas",
+      "short_name": "Dreams",
+      "city": "Puerto Varas",
+      "address": "Del Salvador 21, Puerto Varas",
+      "description": "Hotel frente al Lago Llanquihue con vista al Volcán Osorno. Sede de conferencias magistrales, paneles internacionales, asambleas y la icónica Noche Panamericana.",
+      "latitude": -41.3194,
+      "longitude": -72.9853,
+      "color": "#7C3AED",
+      "google_maps_url": "https://maps.google.com/?q=-41.3194,-72.9853",
+      "services": { "wifi": true, "parking": true, "food": true, "accessibility": true }
+    },
+    {
+      "id": "venue-duoc-uc",
+      "name": "Duoc UC Puerto Montt",
+      "short_name": "Duoc UC",
+      "city": "Puerto Montt",
+      "address": "Av. Colón 1501, Puerto Montt",
+      "description": "Sede institucional organizadora del congreso. Concursos académicos, investigación turística, gastronomía, bar y coctelería, foro estudiantil y Asamblea General.",
+      "latitude": -41.4693,
+      "longitude": -72.9400,
+      "color": "#059669",
+      "google_maps_url": "https://maps.google.com/?q=-41.4693,-72.9400",
+      "services": { "wifi": true, "parking": true, "food": true, "accessibility": true }
+    }
+  ],
+  "activities": [
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "06:30", "end_time": "08:00",
+      "title": "Comienzo traslado delegaciones",
+      "description": "Traslado desde Puerto Varas hacia Frutillar",
+      "activity_type": "traslado", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 1
+    },
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "08:00", "end_time": "09:00",
+      "title": "Registro de delegaciones",
+      "description": "Registro en Teatro del Lago",
+      "activity_type": "registro", "venue_id": "venue-teatro-lago",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 2
+    },
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "09:00", "end_time": "10:30",
+      "title": "Ceremonia Inaugural",
+      "description": "Acto inaugural del XXXV Congreso CONPEHT 2026",
+      "activity_type": "ceremonia", "venue_id": "venue-teatro-lago",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 3
+    },
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "10:30", "end_time": "11:00",
+      "title": "Conferencia Magistral 1",
+      "activity_type": "conferencia", "venue_id": "venue-teatro-lago",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 4
+    },
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "11:00", "end_time": "11:30",
+      "title": "Conferencia Magistral 2",
+      "activity_type": "conferencia", "venue_id": "venue-teatro-lago",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 5
+    },
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "11:30", "end_time": "12:30",
+      "title": "Panel Internacional 1",
+      "activity_type": "panel", "venue_id": "venue-teatro-lago",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 6
+    },
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "12:30", "end_time": "14:00",
+      "title": "Tiempo libre",
+      "description": "Tiempo libre en Frutillar",
+      "activity_type": "libre", "venue_id": "venue-teatro-lago",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 7
+    },
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "14:00", "end_time": "17:00",
+      "title": "Taller Docente",
+      "description": "Taller exclusivo para docentes en Teatro del Lago",
+      "activity_type": "taller", "venue_id": "venue-teatro-lago",
+      "target_audience": ["docente"], "is_highlighted": false, "sort_order": 8
+    },
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "14:00", "end_time": "17:00",
+      "title": "Concurso Innovación y Emprendimiento",
+      "description": "Primera parte del concurso de innovación para estudiantes",
+      "activity_type": "concurso", "venue_id": "venue-duoc-uc",
+      "target_audience": ["estudiante"], "is_highlighted": true, "sort_order": 9
+    },
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "17:00", "end_time": "18:00",
+      "title": "Foro Docente",
+      "activity_type": "foro", "venue_id": "venue-teatro-lago",
+      "target_audience": ["docente"], "is_highlighted": false, "sort_order": 10
+    },
+    {
+      "day_number": 1, "event_date": "2026-10-19", "start_time": "18:00", "end_time": "20:00",
+      "title": "Show Cultural",
+      "description": "Espectáculo cultural en Teatro del Lago",
+      "activity_type": "cultural", "venue_id": "venue-teatro-lago",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 11
+    },
+
+    {
+      "day_number": 2, "event_date": "2026-10-20", "start_time": "08:00", "end_time": "09:00",
+      "title": "Registro de delegaciones",
+      "description": "Registro en Hotel Dreams + Concurso Gastro en Puerto Montt",
+      "activity_type": "registro", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 1
+    },
+    {
+      "day_number": 2, "event_date": "2026-10-20", "start_time": "09:00", "end_time": "09:30",
+      "title": "Conferencia Magistral 1",
+      "activity_type": "conferencia", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 2
+    },
+    {
+      "day_number": 2, "event_date": "2026-10-20", "start_time": "09:30", "end_time": "10:00",
+      "title": "Conferencia Magistral 2",
+      "activity_type": "conferencia", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 3
+    },
+    {
+      "day_number": 2, "event_date": "2026-10-20", "start_time": "10:00", "end_time": "11:00",
+      "title": "Panel Internacional 2",
+      "activity_type": "panel", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 4
+    },
+    {
+      "day_number": 2, "event_date": "2026-10-20", "start_time": "11:00", "end_time": "12:00",
+      "title": "Asamblea Estudiantes / Docentes",
+      "description": "Asamblea separada para estudiantes y docentes",
+      "activity_type": "asamblea", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["estudiante", "docente"], "is_highlighted": false, "sort_order": 5
+    },
+    {
+      "day_number": 2, "event_date": "2026-10-20", "start_time": "12:00", "end_time": "14:00",
+      "title": "Tiempo libre / Almuerzo",
+      "description": "Tiempo libre en Puerto Varas",
+      "activity_type": "libre", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 6
+    },
+    {
+      "day_number": 2, "event_date": "2026-10-20", "start_time": "14:00", "end_time": "19:30",
+      "title": "Preparación Noche Panamericana",
+      "activity_type": "social", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 7
+    },
+    {
+      "day_number": 2, "event_date": "2026-10-20", "start_time": "19:30", "end_time": "23:59",
+      "title": "Noche Panamericana",
+      "description": "Evento social emblemático del congreso en Hotel Dreams, Puerto Varas",
+      "activity_type": "social", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 8
+    },
+
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "06:30", "end_time": "07:00",
+      "title": "Traslado desde Puerto Varas",
+      "description": "Bus oficial hacia Duoc UC Puerto Montt",
+      "activity_type": "traslado", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 1
+    },
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "07:00", "end_time": "08:00",
+      "title": "AHLEI",
+      "description": "Certificación AHLEI para estudiantes",
+      "activity_type": "taller", "venue_id": "venue-duoc-uc",
+      "target_audience": ["estudiante"], "is_highlighted": false, "sort_order": 2
+    },
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "08:00", "end_time": "14:00",
+      "title": "XIII Congreso Investigación Turística",
+      "activity_type": "conferencia", "venue_id": "venue-duoc-uc",
+      "target_audience": ["docente"], "is_highlighted": true, "sort_order": 3
+    },
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "08:00", "end_time": "14:00",
+      "title": "IV Foro Innovación Educativa",
+      "activity_type": "foro", "venue_id": "venue-duoc-uc",
+      "target_audience": ["docente"], "is_highlighted": false, "sort_order": 4
+    },
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "08:00", "end_time": "14:00",
+      "title": "XXVIII Concurso Investigación / Pósters",
+      "description": "Concurso de investigación y presentación de pósters",
+      "activity_type": "concurso", "venue_id": "venue-duoc-uc",
+      "target_audience": ["estudiante"], "is_highlighted": true, "sort_order": 5
+    },
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "08:00", "end_time": "17:00",
+      "title": "XVII Concurso Gastronomía y Servicio",
+      "activity_type": "concurso", "venue_id": "venue-duoc-uc",
+      "target_audience": ["estudiante"], "is_highlighted": true, "sort_order": 6
+    },
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "09:00", "end_time": "11:00",
+      "title": "Foro Estudiantil",
+      "activity_type": "foro", "venue_id": "venue-duoc-uc",
+      "target_audience": ["estudiante"], "is_highlighted": false, "sort_order": 7
+    },
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "13:00", "end_time": "18:00",
+      "title": "III Concurso Bar y Coctelería",
+      "activity_type": "concurso", "venue_id": "venue-duoc-uc",
+      "target_audience": ["estudiante"], "is_highlighted": true, "sort_order": 8
+    },
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "14:00", "end_time": "18:00",
+      "title": "Concurso Innovación y Emprendimiento (2da parte)",
+      "description": "Segunda parte del concurso de innovación",
+      "activity_type": "concurso", "venue_id": "venue-duoc-uc",
+      "target_audience": ["estudiante"], "is_highlighted": true, "sort_order": 9
+    },
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "15:00", "end_time": "17:00",
+      "title": "Bolsa CONPEHT",
+      "activity_type": "otro", "venue_id": "venue-duoc-uc",
+      "target_audience": ["docente"], "is_highlighted": false, "sort_order": 10
+    },
+    {
+      "day_number": 3, "event_date": "2026-10-21", "start_time": "17:00", "end_time": "22:00",
+      "title": "Asamblea General",
+      "description": "Asamblea General CONPEHT",
+      "activity_type": "asamblea", "venue_id": "venue-duoc-uc",
+      "target_audience": ["directivo"], "is_highlighted": true, "sort_order": 11
+    },
+
+    {
+      "day_number": 4, "event_date": "2026-10-22", "start_time": "08:00", "end_time": "18:00",
+      "title": "Full Day Tours",
+      "description": "Tours por distintos destinos de la Región de Los Lagos. Posibles destinos: Parque Nacional Vicente Pérez Rosales, Lago Llanquihue, Volcán Osorno, Cruce lacustre andino, Mercado de Angelmó (Puerto Montt), Isla Tenglo.",
+      "activity_type": "tour", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 1
+    },
+
+    {
+      "day_number": 5, "event_date": "2026-10-23", "start_time": "08:00", "end_time": "11:00",
+      "title": "Yo soy CONPEHT",
+      "description": "Actividad grupal emblemática en Puerto Varas",
+      "activity_type": "social", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 1
+    },
+    {
+      "day_number": 5, "event_date": "2026-10-23", "start_time": "09:00", "end_time": "11:00",
+      "title": "Expo Prácticas",
+      "description": "Exposición de prácticas estudiantiles",
+      "activity_type": "concurso", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["estudiante"], "is_highlighted": false, "sort_order": 2
+    },
+    {
+      "day_number": 5, "event_date": "2026-10-23", "start_time": "11:00", "end_time": "13:00",
+      "title": "Olim CONPEHT",
+      "description": "Olimpiadas CONPEHT",
+      "activity_type": "social", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 3
+    },
+    {
+      "day_number": 5, "event_date": "2026-10-23", "start_time": "13:00", "end_time": "17:00",
+      "title": "Tiempo libre",
+      "description": "Tiempo libre en Puerto Varas",
+      "activity_type": "libre", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 4
+    },
+    {
+      "day_number": 5, "event_date": "2026-10-23", "start_time": "17:00", "end_time": "18:00",
+      "title": "Traslado a Cena de Gala",
+      "description": "Traslado hacia Llanquihue para la cena de clausura",
+      "activity_type": "traslado", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": false, "sort_order": 5
+    },
+    {
+      "day_number": 5, "event_date": "2026-10-23", "start_time": "18:00", "end_time": "23:59",
+      "title": "Noche de Clausura",
+      "description": "Cena de gala y clausura del XXXV Congreso CONPEHT 2026 en Llanquihue",
+      "activity_type": "social", "venue_id": "venue-hotel-dreams",
+      "target_audience": ["todos"], "is_highlighted": true, "sort_order": 6
+    }
+  ],
+  "transports": [
+    {
+      "event_date": "2026-10-19", "departure_time": "06:30", "arrival_time_est": "07:30",
+      "origin_venue_id": "venue-hotel-dreams", "destination_venue_id": "venue-teatro-lago",
+      "origin_description": "Punto de encuentro: lobby Hotel Dreams, Puerto Varas",
+      "transport_type": "bus", "notes": "Bus oficial del congreso"
+    },
+    {
+      "event_date": "2026-10-21", "departure_time": "06:30", "arrival_time_est": "07:00",
+      "origin_venue_id": "venue-hotel-dreams", "destination_venue_id": "venue-duoc-uc",
+      "origin_description": "Punto de encuentro: lobby Hotel Dreams, Puerto Varas",
+      "transport_type": "bus", "notes": "Bus oficial hacia Duoc UC Puerto Montt"
+    },
+    {
+      "event_date": "2026-10-23", "departure_time": "17:00", "arrival_time_est": "17:30",
+      "origin_venue_id": "venue-hotel-dreams", "destination_venue_id": "venue-hotel-dreams",
+      "origin_description": "Punto de encuentro: Puerto Varas",
+      "transport_type": "bus", "notes": "Traslado hacia Llanquihue para Cena de Gala"
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Qué es CONPEHT?",
+      "answer": "CONPEHT es el Congreso Panamericano de Escuelas de Hotelería, Gastronomía y Turismo. La edición 2026 es la XXXV y se realizará en la Región de Los Lagos, Chile, del 19 al 23 de octubre.",
+      "category": "general", "keywords": ["conpeht", "que es", "congreso", "panamericano"], "priority": 10
+    },
+    {
+      "question": "¿Dónde se realiza el congreso?",
+      "answer": "El congreso se realiza en 3 sedes de la Región de Los Lagos: Teatro del Lago (Frutillar), Hotel Dreams (Puerto Varas) y Duoc UC (Puerto Montt). Cada día tiene una sede principal.",
+      "category": "sedes", "keywords": ["donde", "lugar", "sede", "ubicacion"], "priority": 9
+    },
+    {
+      "question": "¿Cuántos días dura el congreso?",
+      "answer": "El congreso dura 5 días, del lunes 19 al viernes 23 de octubre de 2026.",
+      "category": "general", "keywords": ["dias", "duracion", "cuanto", "fechas"], "priority": 8
+    },
+    {
+      "question": "¿Dónde es la Ceremonia Inaugural?",
+      "answer": "La Ceremonia Inaugural es el lunes 19 de octubre a las 09:00 en el Teatro del Lago, Frutillar.",
+      "category": "programa", "keywords": ["ceremonia", "inaugural", "apertura", "inicio"], "priority": 8
+    },
+    {
+      "question": "¿Dónde es la Noche Panamericana?",
+      "answer": "La Noche Panamericana es el martes 20 de octubre a las 19:30 en el Hotel Dreams, Puerto Varas.",
+      "category": "programa", "keywords": ["noche panamericana", "fiesta", "evento social"], "priority": 9
+    },
+    {
+      "question": "¿A qué hora sale el bus del lunes?",
+      "answer": "El lunes 19, el bus oficial sale a las 06:30 desde el lobby del Hotel Dreams (Puerto Varas) hacia el Teatro del Lago (Frutillar).",
+      "category": "transporte", "keywords": ["bus", "lunes", "transporte", "traslado", "hora"], "priority": 8
+    },
+    {
+      "question": "¿A qué hora sale el bus del miércoles?",
+      "answer": "El miércoles 21, el bus oficial sale a las 06:30 desde el lobby del Hotel Dreams (Puerto Varas) hacia Duoc UC (Puerto Montt).",
+      "category": "transporte", "keywords": ["bus", "miercoles", "transporte", "traslado"], "priority": 8
+    },
+    {
+      "question": "¿Qué concursos hay para estudiantes?",
+      "answer": "Los concursos para estudiantes son: Concurso de Innovación y Emprendimiento (Lun 19 y Mié 21), XXVIII Concurso Investigación/Pósters (Mié 21), XVII Concurso Gastronomía y Servicio (Mié 21), III Concurso Bar y Coctelería (Mié 21), y Expo Prácticas (Vie 23).",
+      "category": "concursos", "keywords": ["concursos", "estudiantes", "competencia", "innovacion", "gastronomia", "bar"], "priority": 7
+    },
+    {
+      "question": "¿Cuál es el tema del congreso?",
+      "answer": "El tema del XXXV Congreso CONPEHT 2026 es 'Diseño de experiencias en la era de la IA', abordando turismo, hotelería y gastronomía en Iberoamérica.",
+      "category": "general", "keywords": ["tema", "lema", "ia", "inteligencia artificial", "experiencias"], "priority": 7
+    },
+    {
+      "question": "¿Qué actividades hay para docentes?",
+      "answer": "Para docentes: Taller Docente y Foro Docente (Lun 19), Asamblea Docentes (Mar 20), XIII Congreso Investigación Turística, IV Foro Innovación Educativa y Bolsa CONPEHT (Mié 21).",
+      "category": "programa", "keywords": ["docentes", "profesores", "academicos", "actividades"], "priority": 7
+    },
+    {
+      "question": "¿Dónde queda el Teatro del Lago?",
+      "answer": "El Teatro del Lago está en Av. Philippi 1000, Frutillar. Es la sede del lunes 19 de octubre.",
+      "category": "sedes", "keywords": ["teatro", "lago", "frutillar", "direccion", "donde"], "priority": 6
+    },
+    {
+      "question": "¿Dónde queda el Hotel Dreams?",
+      "answer": "El Hotel Dreams Puerto Varas está en Del Salvador 21, Puerto Varas. Es la sede del martes 20 y viernes 23.",
+      "category": "sedes", "keywords": ["hotel", "dreams", "puerto varas", "direccion"], "priority": 6
+    },
+    {
+      "question": "¿Dónde queda Duoc UC Puerto Montt?",
+      "answer": "Duoc UC Puerto Montt está en Av. Colón 1501, Puerto Montt. Es la sede del miércoles 21.",
+      "category": "sedes", "keywords": ["duoc", "puerto montt", "direccion", "donde"], "priority": 6
+    },
+    {
+      "question": "¿Qué hay el jueves?",
+      "answer": "El jueves 22 de octubre es día de Full Day Tours por la Región de Los Lagos. Posibles destinos: Parque Nacional Vicente Pérez Rosales, Lago Llanquihue, Volcán Osorno, Cruce lacustre andino, Mercado de Angelmó e Isla Tenglo.",
+      "category": "programa", "keywords": ["jueves", "tour", "paseo", "excursion", "full day"], "priority": 7
+    },
+    {
+      "question": "¿Cuándo es la clausura?",
+      "answer": "La Noche de Clausura es el viernes 23 de octubre a las 18:00 en Llanquihue. El traslado desde Puerto Varas sale a las 17:00.",
+      "category": "programa", "keywords": ["clausura", "cierre", "final", "gala", "cena"], "priority": 8
+    },
+    {
+      "question": "¿Cuántos participantes habrá?",
+      "answer": "Se esperan cerca de 700 participantes internacionales de toda Iberoamérica.",
+      "category": "general", "keywords": ["participantes", "cuantos", "asistentes", "personas"], "priority": 5
+    },
+    {
+      "question": "¿Qué es AHLEI?",
+      "answer": "AHLEI (American Hotel & Lodging Educational Institute) es una certificación internacional para estudiantes de hotelería. Se realiza el miércoles 21 a las 07:00 en Duoc UC.",
+      "category": "concursos", "keywords": ["ahlei", "certificacion", "hotel", "lodging"], "priority": 5
+    },
+    {
+      "question": "¿En qué idioma es el congreso?",
+      "answer": "El idioma principal del congreso es español.",
+      "category": "general", "keywords": ["idioma", "lengua", "español", "portugues"], "priority": 4
+    },
+    {
+      "question": "¿Qué distancia hay entre las sedes?",
+      "answer": "Frutillar - Puerto Varas: ~30 km (~30 min). Puerto Varas - Puerto Montt: ~20 km (~25 min). Frutillar - Puerto Montt: ~50 km (~50 min).",
+      "category": "transporte", "keywords": ["distancia", "lejos", "kilometros", "tiempo", "entre sedes"], "priority": 6
+    },
+    {
+      "question": "¿Hay wifi en las sedes?",
+      "answer": "Sí, las tres sedes principales (Teatro del Lago, Hotel Dreams y Duoc UC) cuentan con wifi disponible para los asistentes.",
+      "category": "sedes", "keywords": ["wifi", "internet", "conexion", "red"], "priority": 5
+    }
+  ]
+}
