@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
+    "artillery": "^2.0.21",
     "typescript": "~6.0.3"
   },
   "scripts": {

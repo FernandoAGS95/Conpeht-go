@@ -1,0 +1,100 @@
+# ============================================
+# Artillery - Test de carga para Supabase API
+# ============================================
+# Simula 700+ usuarios concurrentes golpeando la API
+#
+# USO:
+#   1. Copia tu SUPABASE_URL y SUPABASE_ANON_KEY en el .env
+#   2. npx artillery run tests/stress/supabase-load-test.yml
+#   3. npx artillery run tests/stress/supabase-load-test.yml --output report.json
+#      npx artillery report report.json   (genera HTML)
+#
+# FASES:
+#   - Warm-up:  10 users/sec x 30s  = 300 usuarios
+#   - Ramp-up:  50 users/sec x 30s  = 1500 requests
+#   - Stress:   100 users/sec x 60s = 6000 requests (simula pico del congreso)
+#   - Spike:    200 users/sec x 10s = 2000 requests (ceremonia inaugural)
+
+config:
+  target: "{{ $processEnvironment.EXPO_PUBLIC_SUPABASE_URL }}"
+  phases:
+    - duration: 30
+      arrivalRate: 10
+      name: "Warm-up (10 req/s)"
+    - duration: 30
+      arrivalRate: 50
+      name: "Ramp-up (50 req/s)"
+    - duration: 60
+      arrivalRate: 100
+      name: "Stress (100 req/s - pico congreso)"
+    - duration: 10
+      arrivalRate: 200
+      name: "Spike (200 req/s - ceremonia inaugural)"
+  defaults:
+    headers:
+      apikey: "{{ $processEnvironment.EXPO_PUBLIC_SUPABASE_ANON_KEY }}"
+      Authorization: "Bearer {{ $processEnvironment.EXPO_PUBLIC_SUPABASE_ANON_KEY }}"
+      Content-Type: "application/json"
+      Prefer: "return=representation"
+  plugins:
+    ensure:
+      thresholds:
+        - http.response_time.p95: 500
+        - http.response_time.p99: 1000
+      maxErrorRate: 1
+
+scenarios:
+  # 40% de usuarios solo miran el programa (consulta mas comun)
+  - name: "Ver programa del dia"
+    weight: 40
+    flow:
+      - get:
+          url: "/rest/v1/activities?day_number=eq.1&select=*,venue:venues(*)"
+          expect:
+            - statusCode: 200
+      - think: 2
+      - get:
+          url: "/rest/v1/activities?day_number=eq.2&select=*,venue:venues(*)"
+          expect:
+            - statusCode: 200
+
+  # 25% consulta sedes
+  - name: "Ver sedes"
+    weight: 25
+    flow:
+      - get:
+          url: "/rest/v1/venues?select=*"
+          expect:
+            - statusCode: 200
+      - think: 1
+      - get:
+          url: "/rest/v1/transports?select=*"
+          expect:
+            - statusCode: 200
+
+  # 20% busca FAQ
+  - name: "Consultar FAQ"
+    weight: 20
+    flow:
+      - get:
+          url: "/rest/v1/faq?is_active=eq.true&select=*&order=priority.desc"
+          expect:
+            - statusCode: 200
+
+  # 10% consulta programa filtrado por perfil
+  - name: "Programa filtrado por estudiante"
+    weight: 10
+    flow:
+      - get:
+          url: "/rest/v1/activities?target_audience=cs.{estudiante}&day_number=eq.3&select=*,venue:venues(*)"
+          expect:
+            - statusCode: 200
+
+  # 5% consulta notificaciones
+  - name: "Ver notificaciones"
+    weight: 5
+    flow:
+      - get:
+          url: "/rest/v1/notifications?select=*&order=created_at.desc&limit=20"
+          expect:
+            - statusCode: 200
