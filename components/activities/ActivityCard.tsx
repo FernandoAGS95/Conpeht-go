@@ -62,7 +62,7 @@ export function ActivityCard({ activity, onPress }: ActivityCardProps) {
 
       <Pressable
         style={styles.starButton}
-        onPress={() => toggleActivity(activity.id)}
+        onPress={() => toggleActivity(activity.id, activity)}
         hitSlop={8}
       >
         <Star

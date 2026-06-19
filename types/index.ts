@@ -17,6 +17,9 @@ export interface Profile {
   avatar_url?: string;
   expo_push_token?: string;
   notification_prefs: NotificationPrefs;
+  approved: boolean;
+  approved_at?: string;
+  approved_by?: string;
   created_at: string;
   updated_at: string;
 }
@@ -144,6 +147,41 @@ export interface PointOfInterest {
   city: string;
   image_url?: string;
   created_at: string;
+}
+
+export interface Route {
+  id: string;
+  name: string;
+  description?: string;
+  day_number?: number;
+  is_predefined: boolean;
+  color: string;
+  created_by?: string;
+  created_at: string;
+  updated_at: string;
+  stops?: RouteStop[];
+}
+
+export interface RouteStop {
+  id: string;
+  route_id: string;
+  stop_order: number;
+  venue_id?: string;
+  poi_id?: string;
+  label: string;
+  latitude?: number;
+  longitude?: number;
+  arrival_time?: string;
+  notes?: string;
+}
+
+export interface RouteAssignment {
+  id: string;
+  route_id: string;
+  user_id: string;
+  assigned_by?: string;
+  created_at: string;
+  route?: Route;
 }
 
 export interface EventConfig {
