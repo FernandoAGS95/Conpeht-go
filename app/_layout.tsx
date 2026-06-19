@@ -4,6 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import 'react-native-reanimated';
 import { COLORS } from '@/lib/constants';
+import { useAuthStore } from '@/stores/useAuthStore';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -22,11 +23,18 @@ export default function RootLayout() {
     if (error) throw error;
   }, [error]);
 
+  const initAuth = useAuthStore((s) => s.initAuth);
+
   useEffect(() => {
     if (loaded) {
       SplashScreen.hideAsync();
     }
   }, [loaded]);
+
+  // Restaura la sesión guardada (si la hay) al arrancar.
+  useEffect(() => {
+    initAuth();
+  }, [initAuth]);
 
   if (!loaded) {
     return null;
@@ -43,6 +51,13 @@ export default function RootLayout() {
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen
         name="onboarding"
+        options={{
+          headerShown: false,
+          presentation: 'fullScreenModal',
+        }}
+      />
+      <Stack.Screen
+        name="login"
         options={{
           headerShown: false,
           presentation: 'fullScreenModal',
