@@ -17,6 +17,7 @@
     "expo-sqlite": "^56.0.4",
     "expo-status-bar": "~56.0.4",
     "expo-symbols": "~56.0.5",
+    "expo-updates": "~56.0.19",
     "expo-web-browser": "~56.0.5",
     "lucide-react-native": "^1.16.0",
     "react": "19.2.3",
@@ -32,15 +33,27 @@
     "zustand": "^5.0.13"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
     "@types/react": "~19.2.2",
     "artillery": "^2.0.21",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.11",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "test:local": "node tests/stress/local-benchmark.mjs",
+    "test:api": "node tests/stress/concurrent-api-test.mjs",
+    "test:artillery": "npx artillery run tests/stress/supabase-load-test.yml",
+    "test:artillery:report": "npx artillery run tests/stress/supabase-load-test.yml --output report.json && npx artillery report report.json",
+    "db:seed": "node scripts/seed-supabase.mjs",
+    "build:apk": "eas build -p android --profile preview",
+    "build:apk:local": "eas build -p android --profile preview --local"
   },
   "private": true
 }

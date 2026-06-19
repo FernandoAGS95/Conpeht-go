@@ -41,7 +41,7 @@ export async function getChatResponse(userMessage: string): Promise<string> {
   return 'No encontré información específica sobre eso. Intenta preguntar sobre:\n\n  - "¿Qué hay el lunes?"\n  - "¿Dónde es la Noche Panamericana?"\n  - "¿A qué hora sale el bus?"\n  - "¿Qué concursos hay para estudiantes?"\n\nO revisa las secciones de Programa y Sedes en la app.';
 }
 
-function extractDayFromMessage(msg: string): number | null {
+export function extractDayFromMessage(msg: string): number | null {
   if (msg.includes('lunes') || msg.includes('dia 1') || msg.includes('19')) return 1;
   if (msg.includes('martes') || msg.includes('dia 2') || msg.includes('20')) return 2;
   if (msg.includes('miercoles') || msg.includes('dia 3') || msg.includes('21')) return 3;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Linking, Platform } from 'react-native';
-import { MapPin, Navigation, Clock } from 'lucide-react-native';
+import * as Location from 'expo-location';
+import { MapPin, Navigation, Clock, LocateFixed } from 'lucide-react-native';
 import { COLORS } from '@/lib/constants';
 import { getVenues } from '@/lib/database';
 import type { Venue } from '@/types';
@@ -11,16 +12,53 @@ const DISTANCES = [
   { from: 'Frutillar', to: 'Puerto Montt', km: '~50 km', time: '~50 min' },
 ];
 
+/** Distancia en km entre dos coordenadas (formula de Haversine). */
+function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function formatDistance(km: number): string {
+  return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`;
+}
+
+type Coords = { latitude: number; longitude: number };
+
 export default function VenuesScreen() {
   const [venues, setVenues] = useState<Venue[]>([]);
+  const [userLocation, setUserLocation] = useState<Coords | null>(null);
+  const [locationStatus, setLocationStatus] = useState<'idle' | 'loading' | 'denied' | 'ok'>('idle');
 
   useEffect(() => {
     loadVenues();
+    requestLocation();
   }, []);
 
   async function loadVenues() {
     const data = await getVenues();
     setVenues(data);
+  }
+
+  async function requestLocation() {
+    try {
+      setLocationStatus('loading');
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== 'granted') {
+        setLocationStatus('denied');
+        return;
+      }
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      setUserLocation({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
+      setLocationStatus('ok');
+    } catch {
+      setLocationStatus('denied');
+    }
   }
 
   function openMaps(venue: Venue) {
@@ -42,6 +80,22 @@ export default function VenuesScreen() {
       <Text style={styles.screenTitle}>Sedes del congreso</Text>
       <Text style={styles.screenSubtitle}>3 ciudades de la Región de Los Lagos</Text>
 
+      <Pressable
+        style={styles.locationBanner}
+        onPress={locationStatus !== 'ok' ? requestLocation : undefined}
+      >
+        <LocateFixed size={16} color={COLORS.primary} />
+        <Text style={styles.locationBannerText}>
+          {locationStatus === 'ok'
+            ? 'Ubicación activa · distancia a cada sede abajo'
+            : locationStatus === 'loading'
+            ? 'Obteniendo tu ubicación…'
+            : locationStatus === 'denied'
+            ? 'Toca para activar tu ubicación'
+            : 'Activar mi ubicación'}
+        </Text>
+      </Pressable>
+
       {venues.map((venue) => (
         <View key={venue.id} style={styles.venueCard}>
           <View style={[styles.venueHeader, { backgroundColor: venue.color }]}>
@@ -61,6 +115,15 @@ export default function VenuesScreen() {
               <Text style={styles.venueAddress}>{venue.address}</Text>
               <Text style={styles.venueDays}>{dayLabels[venue.city] || ''}</Text>
             </View>
+
+            {userLocation && (
+              <View style={styles.distanceBadge}>
+                <Navigation size={13} color={COLORS.secondary} />
+                <Text style={styles.distanceBadgeText}>
+                  A {formatDistance(haversineKm(userLocation.latitude, userLocation.longitude, venue.latitude, venue.longitude))} de ti
+                </Text>
+              </View>
+            )}
 
             <Pressable
               style={({ pressed }) => [styles.directionsButton, pressed && { opacity: 0.8 }]}
@@ -110,6 +173,38 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: COLORS.textLight,
     marginBottom: 16,
+  },
+  locationBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: COLORS.primary + '10',
+    borderRadius: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    marginBottom: 14,
+  },
+  locationBannerText: {
+    fontSize: 13,
+    color: COLORS.primary,
+    fontWeight: '600',
+    flex: 1,
+  },
+  distanceBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: COLORS.secondary + '12',
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    alignSelf: 'flex-start',
+    marginBottom: 12,
+  },
+  distanceBadgeText: {
+    fontSize: 13,
+    color: COLORS.secondary,
+    fontWeight: '600',
   },
   venueCard: {
     borderRadius: 16,

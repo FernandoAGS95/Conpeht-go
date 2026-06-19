@@ -177,7 +177,7 @@ CREATE OR REPLACE FUNCTION log_sync_change()
 RETURNS TRIGGER AS $$
 BEGIN
   INSERT INTO sync_log (table_name, last_modified, change_type, record_id)
-  VALUES (TG_TABLE_NAME, now(), TG_OP, COALESCE(NEW.id, OLD.id));
+  VALUES (TG_TABLE_NAME, now(), lower(TG_OP), COALESCE(NEW.id, OLD.id));
   RETURN COALESCE(NEW, OLD);
 END;
 $$ LANGUAGE plpgsql;

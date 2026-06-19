@@ -5,6 +5,7 @@ import { Calendar, MapPin, Bus, MessageCircle } from 'lucide-react-native';
 import { COLORS, CONGRESS } from '@/lib/constants';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { getActivitiesByDayAndRole, seedFromJSON, getDatabase } from '@/lib/database';
+import { syncFromSupabase } from '@/lib/sync';
 import { ActivityCard } from '@/components/activities/ActivityCard';
 import seedData from '@/assets/data/seed.json';
 import type { Activity } from '@/types';
@@ -40,6 +41,10 @@ export default function HomeScreen() {
         await seedFromJSON(seedData as any);
       }
       setIsSeeded(true);
+      // Sync con la nube en segundo plano (no bloquea el arranque offline).
+      syncFromSupabase().then((r) => {
+        if (r.status === 'ok') loadNextActivities();
+      });
     } catch (e) {
       console.error('Error initializing data:', e);
     }
@@ -53,6 +58,7 @@ export default function HomeScreen() {
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
+    await syncFromSupabase();
     await loadNextActivities();
     setRefreshing(false);
   }, [userRole]);

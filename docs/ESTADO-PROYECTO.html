@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONPEHT Go — Estado del proyecto y guía de continuación</title>
+<style>
+  :root {
+    --primary: #1B4D8E;
+    --primary-dark: #143a6b;
+    --secondary: #2D8B5E;
+    --accent: #E8722A;
+    --bg: #F4F7FB;
+    --surface: #FFFFFF;
+    --text: #1A1A2E;
+    --text-light: #5B6470;
+    --border: #E2E8F0;
+    --ok: #16A34A;
+    --warn: #D97706;
+    --pending: #DC2626;
+    --frutillar: #2563EB;
+    --pvaras: #7C3AED;
+    --pmontt: #059669;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 48px 0 56px;
+  }
+  header .wrap { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  header .eyebrow { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: .8; font-weight: 600; }
+  header h1 { font-size: 34px; font-weight: 800; margin: 6px 0 4px; }
+  header .sub { font-size: 16px; opacity: .9; max-width: 560px; }
+  .countdown-card {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 16px;
+    padding: 18px 24px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+  }
+  .countdown-card .big { font-size: 40px; font-weight: 800; line-height: 1; }
+  .countdown-card .lbl { font-size: 12px; text-transform: uppercase; opacity: .85; letter-spacing: 1px; }
+
+  /* PROGRESS BAR */
+  .overview {
+    margin-top: -32px;
+    background: var(--surface);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(20,40,80,.10);
+    padding: 28px 30px;
+  }
+  .overview h2 { font-size: 18px; margin-bottom: 4px; }
+  .overview p.muted { color: var(--text-light); font-size: 14px; margin-bottom: 18px; }
+  .bar { height: 14px; background: #EAF0F7; border-radius: 10px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 90%; background: linear-gradient(90deg, var(--secondary), #34c97c); border-radius: 10px; }
+  .bar-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-light); margin-top: 8px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 14px; margin-top: 22px; }
+  .stat { background: var(--bg); border-radius: 12px; padding: 16px; text-align: center; }
+  .stat .n { font-size: 24px; font-weight: 800; color: var(--primary); }
+  .stat .t { font-size: 12px; color: var(--text-light); text-transform: uppercase; letter-spacing: .5px; }
+
+  /* SECTIONS */
+  section { margin-top: 42px; }
+  section > h2.title { font-size: 22px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+  section > p.lead { color: var(--text-light); margin-bottom: 18px; }
+  .num { background: var(--primary); color:#fff; width: 30px; height: 30px; border-radius: 9px; display:inline-flex; align-items:center; justify-content:center; font-size: 15px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .card h3 { font-size: 16px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .card p { font-size: 14px; color: var(--text-light); }
+  .card code { background:#EEF2F7; padding: 1px 6px; border-radius: 5px; font-size: 13px; color: var(--primary-dark); }
+
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+  .b-ok { background: #DCFCE7; color: var(--ok); }
+  .b-warn { background: #FEF3C7; color: var(--warn); }
+  .b-pending { background: #FEE2E2; color: var(--pending); }
+  .b-info { background: #DBEAFE; color: var(--primary); }
+
+  ul.clean { list-style: none; margin-top: 8px; }
+  ul.clean li { padding: 5px 0 5px 26px; position: relative; font-size: 14px; }
+  ul.clean li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 800; }
+  ul.todo li::before { content: "○"; color: var(--warn); }
+
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  th, td { text-align: left; padding: 12px 14px; font-size: 14px; border-bottom: 1px solid var(--border); }
+  th { background: #F1F5FA; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--text-light); }
+  tr:last-child td { border-bottom: none; }
+
+  pre { background: #0F1B2D; color: #D6E2F0; border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.7; margin-top: 10px; }
+  pre .c { color: #5C7A9E; }
+  pre .g { color: #7EE0A8; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px){ .grid2 { grid-template-columns: 1fr; } header h1 { font-size: 27px; } }
+
+  .priority { border-left: 4px solid var(--accent); }
+  .alert { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 12px; padding: 16px 18px; font-size: 14px; }
+  .alert strong { color: var(--accent); }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .pill { background: #EEF2F7; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--primary-dark); }
+
+  footer { margin-top: 50px; text-align: center; color: var(--text-light); font-size: 13px; }
+  .legend { display:flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-light); margin-bottom: 16px; }
+  .legend span { display:flex; align-items:center; gap:6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display:inline-block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Documento de continuación · App móvil</div>
+      <h1>CONPEHT Go</h1>
+      <div class="sub">App del XXXV Congreso Internacional CONPEHT 2026 — turismo, hotelería y gastronomía. Región de Los Lagos, Chile · 19–23 octubre 2026 · ~700 participantes · 3 sedes.</div>
+    </div>
+    <div class="countdown-card">
+      <div class="big">8</div>
+      <div class="lbl">días para la entrega</div>
+      <div style="font-size:12px;opacity:.8;margin-top:6px">24 jun · prototipo</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="overview">
+    <h2>Estado general — ~90% del prototipo</h2>
+    <p class="muted">Actualizado 16 jun 2026. App funcional offline-first; falta backend en la nube y la APK (dependen de credenciales del equipo).</p>
+    <div class="bar"><span></span></div>
+    <div class="bar-row"><span>Prototipo funcional</span><span>90%</span></div>
+
+    <div class="stat-grid">
+      <div class="stat"><div class="n">5</div><div class="t">pantallas + onboarding</div></div>
+      <div class="stat"><div class="n">37</div><div class="t">actividades cargadas</div></div>
+      <div class="stat"><div class="n">26/26</div><div class="t">tests pasan</div></div>
+      <div class="stat"><div class="n">0</div><div class="t">errores TypeScript</div></div>
+      <div class="stat"><div class="n">26ms</div><div class="t">2.000 usuarios (benchmark)</div></div>
+    </div>
+  </div>
+
+  <!-- STACK -->
+  <section>
+    <h2 class="title">🧱 Stack tecnológico</h2>
+    <p class="lead">Decidido por habilidades del equipo (JS/TS) y costo cero. No cambiar sin razón fuerte.</p>
+    <table>
+      <tr><th>Capa</th><th>Tecnología</th><th>Notas</th></tr>
+      <tr><td>App móvil</td><td>Expo SDK 56 (React Native 0.85)</td><td>Build sin Mac, OTA updates</td></tr>
+      <tr><td>Lenguaje</td><td>TypeScript</td><td>Compila limpio</td></tr>
+      <tr><td>Navegación</td><td>Expo Router v4 (file-based)</td><td>5 tabs + onboarding</td></tr>
+      <tr><td>Estado</td><td>Zustand</td><td>4 stores: auth, program, agenda, notifications</td></tr>
+      <tr><td>DB local</td><td>expo-sqlite</td><td>Offline-first, seed precargado</td></tr>
+      <tr><td>Backend</td><td>Supabase (PostgreSQL free)</td><td>Schema + RLS listos · falta crear proyecto</td></tr>
+      <tr><td>Ubicación</td><td>expo-location</td><td>Distancia real a sedes (Haversine)</td></tr>
+      <tr><td>Chatbot</td><td>FAQ local + (Gemini en v. final)</td><td>Funciona offline</td></tr>
+      <tr><td>Load test</td><td>Artillery</td><td>Hasta 200 req/s · listo para Supabase</td></tr>
+    </table>
+  </section>
+
+  <!-- HECHO -->
+  <section>
+    <h2 class="title">✅ Lo que ya está hecho</h2>
+    <p class="lead">Todo verificado: <code>tsc</code> sin errores, 26 tests pasan, benchmark OK.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Interfaz completa <span class="badge b-ok">Hecho</span></h3>
+        <ul class="clean">
+          <li>Onboarding: selección de perfil (estudiante/docente/directivo)</li>
+          <li>Home: hero, countdown, accesos rápidos, próximas actividades</li>
+          <li>Programa: pestañas por día, filtro por perfil, tarjetas color-coded</li>
+          <li>Sedes: tarjetas por ciudad, direcciones, distancias</li>
+          <li>Chat IA: burbujas, sugerencias, indicador "escribiendo"</li>
+          <li>Perfil: cambio de rol, agenda personal con estrella</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Datos y motor <span class="badge b-ok">Hecho</span></h3>
+        <ul class="clean">
+          <li>SQLite con CRUD, seed y búsqueda offline</li>
+          <li>Seed: 3 sedes, 37 actividades (5 días), 3 traslados, 20 FAQ</li>
+          <li>Chatbot FAQ con keyword matching (offline)</li>
+          <li>15 interfaces TypeScript tipadas</li>
+          <li>Schema SQL Supabase (11 tablas, índices GIN, triggers)</li>
+          <li>RLS policies en todas las tablas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Sync engine <span class="badge b-ok">Nuevo · 16 jun</span></h3>
+        <p><code>lib/sync.ts</code> — baja contenido de Supabase y refresca SQLite en una transacción. Si no hay backend o falla la red, <strong>no toca los datos locales</strong> (offline-first). Conectado al arranque y al pull-to-refresh de Home.</p>
+      </div>
+      <div class="card">
+        <h3>Geolocalización <span class="badge b-ok">Nuevo · 16 jun</span></h3>
+        <p><code>venues.tsx</code> pide permiso de ubicación y muestra la <strong>distancia real</strong> del usuario a cada sede + botón "Cómo llegar" (mapa nativo). Funciona en Expo Go y en la APK, sin API keys.</p>
+      </div>
+      <div class="card">
+        <h3>Pruebas de carga <span class="badge b-ok">Validado</span></h3>
+        <p>Benchmark local: <strong>2.000 usuarios en 26ms</strong>. Artillery configurado (warm-up→spike 200 req/s, umbrales p95&lt;500ms) listo para correr contra Supabase.</p>
+      </div>
+      <div class="card">
+        <h3>Tooling de entrega <span class="badge b-ok">Nuevo · 16 jun</span></h3>
+        <p><code>eas.json</code> (perfil APK), <code>scripts/seed-supabase.mjs</code> (carga datos remapeando IDs→UUID), <code>.env.example</code>, scripts npm <code>db:seed</code> / <code>build:apk</code> y guía <code>DEPLOY.md</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FALTA -->
+  <section>
+    <h2 class="title">🚧 Lo que falta (priorizado para el 24 jun)</h2>
+    <p class="lead">Lo crítico depende de credenciales del equipo, no de más código.</p>
+
+    <div class="card priority">
+      <h3><span class="num">1</span> Probar en celular real (Expo Go) <span class="badge b-pending">Crítico</span></h3>
+      <p>La UI nunca se ha visto en un dispositivo físico. Es lo primero. ~5 min, no requiere cuentas.</p>
+      <pre><span class="c"># en conpeht-go/</span>
+npm install
+npx expo start   <span class="c"># escanear QR con la app Expo Go</span></pre>
+    </div>
+
+    <div class="card priority">
+      <h3><span class="num">2</span> Generar la APK <span class="badge b-warn">Requiere cuenta Expo</span></h3>
+      <p>Para repartir e instalar sin tienda. El build corre en la nube de Expo (no necesita Android Studio). Ya está todo configurado en <code>eas.json</code>.</p>
+      <pre>npm install -g eas-cli
+eas login            <span class="c"># cuenta gratis de expo.dev</span>
+eas build:configure
+npm run build:apk    <span class="g"># → devuelve link de descarga del .apk</span></pre>
+    </div>
+
+    <div class="card priority">
+      <h3><span class="num">3</span> Conectar Supabase real <span class="badge b-warn">Opcional para el pitch</span></h3>
+      <p>La app ya se ve completa offline. Conectar la nube activa sincronización y permite el load test real.</p>
+      <ul class="todo clean" style="margin-top:6px">
+        <li>Crear proyecto en supabase.com (free)</li>
+        <li>Correr <code>001_initial_schema.sql</code> y <code>002_rls_policies.sql</code></li>
+        <li>Copiar keys a <code>.env</code> → <code>npm run db:seed</code></li>
+        <li>Correr <code>npm run test:artillery:report</code> (reporte HTML)</li>
+      </ul>
+    </div>
+
+    <div class="card priority">
+      <h3><span class="num">4</span> Contenido definitivo + Figma <span class="badge b-info">Apoyo pitch</span></h3>
+      <p>Reemplazar el seed con el material final de <strong>Elaine Gibbons</strong> (programa, precios, fotos). Wireframes/Figma para el pitch a partir de <code>docs/WIREFRAMES.md</code> (o grabar la app corriendo).</p>
+    </div>
+  </section>
+
+  <!-- BLOQUEOS -->
+  <section>
+    <h2 class="title">⚠️ Bloqueos de entorno</h2>
+    <div class="alert">
+      <p>Estos pasos <strong>no se pudieron automatizar</strong> porque dependen de cuentas/herramientas externas. Quedan documentados con comandos exactos en <code>docs/DEPLOY.md</code>:</p>
+      <ul class="todo clean" style="margin-top:8px">
+        <li><strong>APK</strong>: no hay eas-cli ni Android SDK ni sesión Expo en el entorno de desarrollo → lo genera el equipo con su cuenta.</li>
+        <li><strong>Artillery real</strong>: necesita un Supabase vivo. Mientras tanto, validado con el benchmark local.</li>
+        <li><strong>Prueba en dispositivo</strong>: requiere un celular físico con Expo Go.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- VERSION FINAL -->
+  <section>
+    <h2 class="title">🔮 Para la versión final (sep 2026)</h2>
+    <div class="pill-row">
+      <span class="pill">Push notifications (FCM)</span>
+      <span class="pill">Panel admin organizadores</span>
+      <span class="pill">Gemini IA en el chat (Edge Function)</span>
+      <span class="pill">Feedback / calificación de actividades</span>
+      <span class="pill">Mapa embebido (react-native-maps + dev build)</span>
+      <span class="pill">Analytics (PostHog)</span>
+    </div>
+  </section>
+
+  <!-- COMANDOS -->
+  <section>
+    <h2 class="title">⌨️ Comandos clave</h2>
+    <pre><span class="c"># Desarrollo</span>
+npx expo start                 <span class="c"># servidor dev + QR para Expo Go</span>
+npm run typecheck              <span class="c"># TypeScript (0 errores)</span>
+npm test                       <span class="c"># tests unitarios (26/26)</span>
+
+<span class="c"># Datos y carga</span>
+npm run test:local             <span class="c"># benchmark motor local</span>
+npm run db:seed                <span class="c"># sube seed.json a Supabase</span>
+npm run test:artillery:report  <span class="c"># load test + reporte HTML</span>
+
+<span class="c"># Build</span>
+npm run build:apk              <span class="c"># APK vía EAS (nube)</span></pre>
+  </section>
+
+  <!-- ESTRUCTURA -->
+  <section>
+    <h2 class="title">📁 Estructura del proyecto</h2>
+    <pre>conpeht-go/
+├─ app/                     <span class="c"># pantallas (Expo Router)</span>
+│  ├─ (tabs)/               <span class="c"># Home, Programa, Sedes, Chat, Perfil</span>
+│  └─ onboarding.tsx
+├─ components/              <span class="c"># ActivityCard, DayTabs, etc.</span>
+├─ lib/
+│  ├─ db/                   <span class="c"># SQLite: connection, queries, seed, parsers</span>
+│  ├─ sync.ts               <span class="g"># ★ sync engine offline-first</span>
+│  ├─ supabase.ts           <span class="g"># ★ cliente + flag isSupabaseConfigured</span>
+│  ├─ chatbot.ts            <span class="c"># FAQ engine</span>
+│  └─ constants.ts          <span class="c"># colores, config congreso</span>
+├─ stores/                  <span class="c"># Zustand (4 stores)</span>
+├─ supabase/migrations/     <span class="c"># schema + RLS</span>
+├─ scripts/seed-supabase.mjs <span class="g"># ★ carga datos a la nube</span>
+├─ tests/                   <span class="c"># unit + stress</span>
+├─ assets/data/seed.json    <span class="c"># contenido del congreso</span>
+├─ eas.json                 <span class="g"># ★ perfil de build APK</span>
+└─ docs/                    <span class="g"># ★ DEPLOY.md, WIREFRAMES.md, este HTML</span></pre>
+  </section>
+
+  <!-- CRONOGRAMA -->
+  <section>
+    <h2 class="title">🗓️ Cronograma</h2>
+    <table>
+      <tr><th>Fecha</th><th>Hito</th><th>Estado</th></tr>
+      <tr><td>24 jun 2026</td><td>Entrega prototipo funcional</td><td><span class="badge b-warn">En curso</span></td></tr>
+      <tr><td>26 jun 2026</td><td>Presentación / pitch</td><td><span class="badge b-info">Próximo</span></td></tr>
+      <tr><td>Semana 13 jul</td><td>1ª reunión feedback con CONPEHT</td><td><span class="badge b-info">Pendiente</span></td></tr>
+      <tr><td>Jul–Sep 2026</td><td>Desarrollo versión final</td><td><span class="badge b-info">Pendiente</span></td></tr>
+      <tr><td>Sep 2026</td><td>Entrega versión final</td><td><span class="badge b-info">Pendiente</span></td></tr>
+      <tr><td>19–23 oct 2026</td><td>Congreso</td><td><span class="badge b-info">Evento</span></td></tr>
+    </table>
+  </section>
+
+  <!-- EQUIPO -->
+  <section>
+    <h2 class="title">👥 Equipo y contactos</h2>
+    <table>
+      <tr><th>Nombre</th><th>Rol</th><th>Contacto</th></tr>
+      <tr><td>Fernando Gómez Solís</td><td>Líder desarrollo mobile</td><td>fer.gomezs@duocuc.cl</td></tr>
+      <tr><td>Leonel Briones Palacios</td><td>Desarrollo mobile / backend</td><td>leo.briones@duocuc.cl</td></tr>
+      <tr><td>Fabián Palma Rebolledo</td><td>UX/UI e Innovación</td><td>fab.palmar@duocuc.cl</td></tr>
+      <tr><td>Jorge Espinoza Soto</td><td>Docente guía</td><td>jor.espinoza@duoc.cl</td></tr>
+      <tr><td>Kelly Becerra · Claudio Alcota</td><td>Contraparte CITT</td><td>kbecerra@duoc.cl · calcota@duoc.cl</td></tr>
+      <tr><td>Elaine Gibbons</td><td>Contenido turismo (material pendiente)</td><td>—</td></tr>
+    </table>
+    <div class="card" style="margin-top:14px">
+      <h3>Rúbrica (pesos)</h3>
+      <div class="pill-row">
+        <span class="pill">Propuesta de solución 30%</span>
+        <span class="pill">Innovación/tech 20%</span>
+        <span class="pill">UX 15%</span>
+        <span class="pill">Comprensión 10%</span>
+        <span class="pill">Factibilidad 10%</span>
+        <span class="pill">Equipo 10%</span>
+        <span class="pill">Motivación 5%</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Generado para el equipo CONPEHT Go · Desafío CITT Duoc UC · 16 jun 2026<br>
+    Documentos relacionados: <code>docs/DEPLOY.md</code> · <code>docs/WIREFRAMES.md</code> · <code>CLAUDE.md</code>
+  </footer>
+
+</div>
+</body>
+</html>

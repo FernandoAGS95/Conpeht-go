@@ -30,18 +30,19 @@ config:
     - duration: 10
       arrivalRate: 200
       name: "Spike (200 req/s - ceremonia inaugural)"
+  http:
+    timeout: 10
   defaults:
     headers:
       apikey: "{{ $processEnvironment.EXPO_PUBLIC_SUPABASE_ANON_KEY }}"
       Authorization: "Bearer {{ $processEnvironment.EXPO_PUBLIC_SUPABASE_ANON_KEY }}"
       Content-Type: "application/json"
       Prefer: "return=representation"
-  plugins:
-    ensure:
-      thresholds:
-        - http.response_time.p95: 500
-        - http.response_time.p99: 1000
-      maxErrorRate: 1
+  ensure:
+    thresholds:
+      - http.response_time.p95: 500
+      - http.response_time.p99: 1000
+    maxErrorRate: 1
 
 scenarios:
   # 40% de usuarios solo miran el programa (consulta mas comun)
